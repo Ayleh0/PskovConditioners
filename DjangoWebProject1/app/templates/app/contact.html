@@ -1,0 +1,22 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h2>{{ title }}.</h2>
+<h3>{{ message }}</h3>
+
+<address>
+    Г Псков<br />
+    ул. Улица Д. 1<br />
+    <abbr title="Phone">P:</abbr>
+    +1-111-111-11-11
+</address>
+
+<address>
+    <strong>Support:</strong>   <a href="mailto:Support@example.com">Support@example.com</a><br />
+    <strong>Marketing:</strong> <a href="mailto:Marketing@example.com">Marketing@example.com</a>
+</address>
+
+<p>Для отправки отзыва или обратной связи используйте страницу <a href="{% url 'pool' %}">Обратная связь</a>.</p>
+
+{% endblock %}

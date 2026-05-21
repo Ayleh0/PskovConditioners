@@ -1,0 +1,13 @@
+{% if user.is_authenticated %}
+<li>
+  <a href="#">{{ user.username }}</a>
+</li>
+<li>
+  <form method="post" action="{% url 'logout' %}" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-link navbar-btn" style="padding:0;border:none;">Выйти</button>
+  </form>
+</li>
+{% else %}
+<li><a href="{% url 'login' %}">Войти</a></li>
+{% endif %}

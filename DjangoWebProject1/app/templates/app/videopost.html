@@ -1,0 +1,29 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>{{ title }}</h2>
+<hr />
+
+<div class="row">
+    
+    <div class="col-md-6" style="margin-bottom: 30px;">
+        <h3>Пример профессионального монтажа</h3>
+        <video width="100%" height="auto" controls poster="/media/poster1.jpg">
+            <source src="/media/video1.mp4" type="video/mp4">
+            Ваш браузер не поддерживает встроенное воспроизведение видео.
+        </video>
+    </div>
+
+    
+    <div class="col-md-6" style="margin-bottom: 30px;">
+        <h3>Как происходит чистка кондиционера</h3>
+        <video width="100%" height="auto" controls poster="/media/poster2.jpg">
+            <source src="/media/video2.mp4" type="video/mp4">
+            Ваш браузер не поддерживает встроенное воспроизведение видео.
+        </video>
+    </div>
+</div>
+
+{% endblock %}

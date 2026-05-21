@@ -1,0 +1,22 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h2>Авторизация</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div>{{ form.username.label_tag }} {{ form.username }}</div>
+  <div>{{ form.password.label_tag }} {{ form.password }}</div>
+  <button type="submit">Войти</button>
+</form>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+    {% load static %}
+<script src="{% static 'app/scripts/jquery.validate.min.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>{{ title }}</h1>
+    <p class="lead">Проверенные интернет-ресурсы по климатической технике, монтажу и обслуживанию кондиционеров.</p>
+</div>
+
+<div class="row resources-list">
+
+  
+    <div class="col-md-4 col-sm-6 resource-card">
+        <div class="thumbnail">
+            <a href="https://www.daikin.ru/" target="_blank" rel="noopener noreferrer">
+                {% load static %}
+                <img src="{% static 'app/content/logo_daikin.png' %}"
+                     alt="Daikin логотип"
+                     class="resource-logo"
+                     onerror="this.src='https://via.placeholder.com/200x100?text=Daikin'">
+            </a>
+            <div class="caption">
+                <h3>
+                    <a href="https://www.daikin.ru/" target="_blank" rel="noopener noreferrer">
+                        Daikin Россия
+                    </a>
+                </h3>
+                <p>Официальный сайт японского производителя премиальных сплит-систем. Технические характеристики, каталоги, сервисные центры.</p>
+                <p><strong>Почему полезен:</strong> Оригинальные руководства, подбор оборудования по площади помещения.</p>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="col-md-4 col-sm-6 resource-card">
+        <div class="thumbnail">
+            <a href="https://climate.ballu.ru/" target="_blank" rel="noopener noreferrer">
+                {% load static %}
+                <img src="{% static 'app/content/logo_ballu.png' %}"
+                     alt="Ballu логотип"
+                     class="resource-logo"
+                     onerror="this.src='https://via.placeholder.com/200x100?text=Ballu'">
+            </a>
+            <div class="caption">
+                <h3>
+                    <a href="https://climate.ballu.ru/" target="_blank" rel="noopener noreferrer">
+                        Ballu Climate
+                    </a>
+                </h3>
+                <p>Доступные и надёжные кондиционеры, сплит-системы, мобильные кондиционеры. Актуальные модели и цены.</p>
+                <p><strong>Почему полезен:</strong> Статьи о выборе, сравнение моделей, сервисные центры в регионах.</p>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="col-md-4 col-sm-6 resource-card">
+        <div class="thumbnail">
+            <a href="https://www.celsis.ru/" target="_blank" rel="noopener noreferrer">
+                {% load static %}
+                <img src="{% static 'app/content/logo_celsis.png' %}"
+                     alt="Celsis логотип"
+                     class="resource-logo"
+                     onerror="this.src='https://via.placeholder.com/200x100?text=Celsis'">
+            </a>
+            <div class="caption">
+                <h3>
+                    <a href="https://www.celsis.ru/" target="_blank" rel="noopener noreferrer">
+                        Celsis – магазин кондиционеров
+                    </a>
+                </h3>
+                <p>Крупнейший интернет-магазин кондиционеров и вентиляции. Более 10 000 товаров, доставка по всей России.</p>
+                <p><strong>Почему полезен:</strong> Калькулятор мощности, подбор по параметрам, отзывы покупателей.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="panel panel-info" style="margin-top: 30px;">
+    <div class="panel-heading">
+        <h3 class="panel-title">ℹ️ Как мы выбирали ресурсы</h3>
+    </div>
+    <div class="panel-body">
+        Все представленные сайты проверены и рекомендуются профессионалами по установке кондиционеров в Пскове.
+        При нажатии на логотип или название сайта откроется новый вкладка браузера.
+    </div>
+</div>
+
+{% endblock %}

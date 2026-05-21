@@ -1,0 +1,118 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>{{ title }}</h1>
+    <p class="lead">Поделитесь вашим мнением о услуге — это поможет нам стать лучше.</p>
+</div>
+
+{% if form != None %}
+
+<form method="post" class="form-horizontal" role="form">
+    {% csrf_token %}
+    <div class="form-group">
+        {{ form.name.label_tag }}
+        {{ form.name }}
+        {{ form.name.errors }}
+    </div>
+    <div class="form-group">
+        {{ form.email.label_tag }}
+        {{ form.email }}
+        {{ form.email.errors }}
+    </div>
+    <div class="form-group">
+        {{ form.age.label_tag }}
+        {{ form.age }}
+        {{ form.age.errors }}
+    </div>
+    <div class="form-group">
+        <label>{{ form.rating.label }}</label>
+        {{ form.rating }}
+        {{ form.rating.errors }}
+    </div>
+    <div class="form-group">
+        <label>{{ form.features.label }}</label>
+        {{ form.features }}
+        {{ form.features.errors }}
+    </div>
+    <div class="form-group">
+        {{ form.contact_pref.label_tag }}
+        {{ form.contact_pref }}
+        {{ form.contact_pref.errors }}
+    </div>
+    <div class="form-group">
+        {{ form.comments.label_tag }}
+        {{ form.comments }}
+        {{ form.comments.errors }}
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+    </div>
+</form>
+
+{% else %}
+
+<div class="panel panel-success">
+    <div class="panel-heading"><h3>Спасибо за ваш отзыв</h3></div>
+    <div class="panel-body">
+        <p>Мы получили следующие данные:</p>
+        <ul>
+            <li><strong>Имя:</strong> {{ data.data.name }}</li>
+            <li><strong>Email:</strong> {{ data.data.email }}</li>
+            <li><strong>Возраст:</strong> {{ data.data.age }}</li>
+            <li><strong>Оценка:</strong> {{ data.data.rating }}</li>
+            <li><strong>Что понравилось:</strong>
+                {% if data.data.features %}
+                    <ul>
+                        {% for f in data.data.features %}
+                            <li>{{ f }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    Нет
+                {% endif %}
+            </li>
+            <li><strong>Предпочтение связи:</strong> {{ data.data.contact_pref }}</li>
+            <li><strong>Комментарии:</strong> {{ data.data.comments }}</li>
+        </ul>
+    </div>
+</div>
+
+{% endif %}
+
+<script>
+(function(){
+  //Цвета
+    const buttonHoverTextColor = '#0bd648';
+    const inputFocusBgColor = '#d60b8c';
+
+  // Кнопка
+  const submitBtn = document.querySelector('form button[type="submit"], form input[type="submit"]');
+  if (submitBtn) {
+    submitBtn.addEventListener('mouseenter', function() {
+      this.dataset.origColor = this.style.color || getComputedStyle(this).color;
+      this.style.color = buttonHoverTextColor;
+    });
+    submitBtn.addEventListener('mouseleave', function() {
+      this.style.color = this.dataset.origColor || '';
+      delete this.dataset.origColor;
+    });
+  }
+
+  // Поля 
+  const fields = document.querySelectorAll('form input[type="text"], form input[type="email"], form input[type="tel"], form input[type="number"], form select, form textarea');
+  fields.forEach(function(el){
+    el.addEventListener('focus', function() {
+      this.dataset.origBg = this.style.backgroundColor || getComputedStyle(this).backgroundColor;
+      this.style.backgroundColor = inputFocusBgColor;
+    });
+    el.addEventListener('blur', function() {
+      this.style.backgroundColor = this.dataset.origBg || '';
+      delete this.dataset.origBg;
+    });
+  });
+})();
+</script>
+
+{% endblock %}
